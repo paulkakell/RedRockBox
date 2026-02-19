@@ -1,0 +1,18 @@
+{% extends "_layout.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card">
+    <h1>Dashboard</h1>
+    <p class="muted">Base URL: {{ base_url }}</p>
+    <p>Start here: create tenants, then DNS zones, then sync.</p>
+  </div>
+  <div class="card">
+    <h2>Next subsystems</h2>
+    <ul>
+      <li>Web hosting: vhosts + ACME + per-tenant roots</li>
+      <li>Mail hosting: Postfix + Dovecot + Rspamd + DKIM</li>
+      <li>Databases: MariaDB provisioning</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+services:
+  redrockbox:
+    build: .
+    container_name: redrockbox
+    ports:
+      - "8080:8080"
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./data:/data
+    environment:
+      - ISPBOX_BASE_URL=http://localhost:8080
+      - ISPBOX_SESSION_SECRET=change-me-in-production
+    restart: unless-stopped

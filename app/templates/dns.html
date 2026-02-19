@@ -1,0 +1,41 @@
+{% extends "_layout.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card">
+    <h1>DNS</h1>
+    <form method="post" action="/dns/sync">
+      <button type="submit">Sync DNS</button>
+    </form>
+    <p class="muted">Sync writes desired zones and records into the PowerDNS SQLite backend.</p>
+    <h2>Zones</h2>
+    <table class="table">
+      <thead><tr><th>Zone</th><th>Tenant</th><th></th></tr></thead>
+      <tbody>
+      {% for z in zones %}
+        <tr>
+          <td>{{ z.name }}</td>
+          <td>{{ z.tenant_id }}</td>
+          <td><a class="link" href="/dns/zones/{{ z.id }}">Manage</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Create zone</h2>
+    <form method="post" action="/dns/zones/create" class="form">
+      <label>Tenant</label>
+      <select name="tenant_id" required>
+        {% for t in tenants %}
+          <option value="{{ t.id }}">{{ t.name }}</option>
+        {% endfor %}
+      </select>
+      <label>Zone name</label>
+      <input name="name" placeholder="example.com" required />
+      <button type="submit">Create</button>
+    </form>
+    <p class="muted">SOA and NS will be auto-added during sync if missing.</p>
+  </div>
+</div>
+{% endblock %}

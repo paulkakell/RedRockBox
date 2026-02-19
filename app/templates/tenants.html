@@ -1,0 +1,29 @@
+{% extends "_layout.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card">
+    <h1>Tenants</h1>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for t in tenants %}
+        <tr><td>{{ t.name }}</td><td>{{ "Active" if t.is_active else "Disabled" }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Create tenant</h2>
+    <form method="post" action="/tenants/create" class="form">
+      <label>Tenant name</label>
+      <input name="name" required />
+      <label>Tenant admin email</label>
+      <input name="admin_email" type="email" required />
+      <label>Tenant admin password</label>
+      <input name="admin_password" type="password" required />
+      <button type="submit">Create</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

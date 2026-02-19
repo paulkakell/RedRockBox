@@ -1,0 +1,14 @@
+{% extends "_layout.html" %}
+{% block content %}
+<div class="card">
+  <h1>First run setup</h1>
+  <p class="muted">Create the Owner account. This account has full control across all tenants.</p>
+  <form method="post" action="/setup" class="form">
+    <label>Owner email</label>
+    <input name="email" type="email" required />
+    <label>Owner password</label>
+    <input name="password" type="password" required />
+    <button type="submit">Create Owner</button>
+  </form>
+</div>
+{% endblock %}
